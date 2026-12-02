@@ -13,14 +13,16 @@ Served from nitro5 by a plain static file server:
 
 It dies on reboot; rerun that line. Log at `/tmp/spraywall-dev.log`.
 
-## Two builds, one page
+## Builds, one page
 
-The outline dropdown switches the vector wall. Both are the same 444 holds, in the same canonical
+The outline dropdown switches the vector wall. The builds share the same canonical
 space (`1584 x 2000`), so the reference photo stays registered to either.
 
 | option | what it is |
 |---|---|
-| **Lasso · ring-guided** (default) | the current build: per-hold outline chosen from the new ring-guided magnetic-lasso solve and the earlier edge-following methods, scored on the clean photo. Drawn with colours sampled from the clean photo. |
+| **SAM 2 · photo colours** (default) | the current build: every hold re-segmented with SAM 2 on the clean photo, prompted by the lasso outline, reviewed by eye; colours straight from the photo (`../docs/spraywall-sam2.md`). Files: `walls/wall_lasso.svg`, `holds_lasso.json`. |
+| **SAM 2 · muted colours** | the same outlines with the saturation map applied (`walls/wall_sam_muted.svg`). |
+| **Lasso · ring-guided (previous)** | the previous default: per-hold outline chosen from the ring-guided magnetic-lasso solve and the earlier edge-following methods, scored on the clean photo (`walls/wall_lasso_v4.svg`). |
 | **cartoon (old build)** | the previous build (`wall.svg` / `holds.json`), kept for comparison. |
 | A / B / C / D / Ensemble | the earlier bake-off candidates (`walls/wall_*.svg`), kept as history. |
 

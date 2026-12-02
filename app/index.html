@@ -13,7 +13,9 @@
     <div class="toolbar">
         <label class="toggle outline-pick">outline
             <select id="outline-src" aria-label="Which outlining method">
-                <option value="walls/wall_lasso.svg" selected>Lasso · ring-guided</option>
+                <option value="walls/wall_lasso.svg" selected>SAM 2 · photo colours</option>
+                <option value="walls/wall_sam_muted.svg">SAM 2 · muted colours</option>
+                <option value="walls/wall_lasso_v4.svg">Lasso · ring-guided (previous)</option>
                 <option value="wall.svg">cartoon (old build)</option>
                 <option value="walls/wall_ensemble.svg">Ensemble · fused</option>
                 <option value="walls/wall_A.svg">A · prompt consensus</option>
@@ -118,7 +120,9 @@ function loadWall(src) {
 
 function describeSource(src, n) {
     var names = {
-        'walls/wall_lasso.svg': 'Lasso · ring-guided (staged build, clean colours)',
+        'walls/wall_lasso.svg': 'SAM 2 outlines · photo colours',
+        'walls/wall_sam_muted.svg': 'SAM 2 outlines · muted colours',
+        'walls/wall_lasso_v4.svg': 'Lasso · ring-guided (previous build)',
         'wall.svg': 'cartoon (old build)',
         'walls/wall_A.svg': 'A · prompt-perturbed consensus',
         'walls/wall_B.svg': 'B · structure tensor + watershed',

@@ -39,10 +39,22 @@ the holds. Treating a ring as the shape makes every hold fat, so instead:
    **independent audit** on the clean photo (`pipeline/eval/measure.py`);
 4. polish each boundary sample onto its local edge, gated by the same audit
    (`pipeline/core/refine_shapes.py`, `refine_gate.py`).
+5. re-segment every hold with **SAM 2**, prompted by that outline (box + interior point,
+   neighbours as negative points), and pick per hold by eye against the photo
+   (`pipeline/core/sam_outline.py`, `sam_assemble.py`; see `docs/spraywall-sam2.md`).
 
 ## Results
 
-On 444 holds, measured against the clean photo: edge support p50 0.972, boundary spread mean
+**Current build (SAM 2, 2 Dec):** every hold re-segmented with SAM 2.1, prompted by the lasso
+outline, and every changed hold reviewed by eye against the photo
+([`docs/spraywall-sam2.md`](docs/spraywall-sam2.md)). On the same clean photo and the same audit:
+edge support mean 0.929 → 0.953 (p50 0.972 → 1.000), boundary spread mean 1.00 → 0.75 px, signed
+offset p50 −0.12 → 0.00 px, zero self-intersections. Hold 117 had been outlined on bare wall and
+is now the S-shaped hold it belongs to; two holds nobody had outlined were found and added (448,
+449), so the wall has 446 holds. Sprite colours now come straight from the photo (colour error
+ΔE mean 9.2 → 7.1); the muted palette is still selectable.
+
+**Previous build (Lasso v4):** on 444 holds, measured against the clean photo: edge support p50 0.972, boundary spread mean
 0.99 px, failure score mean 2.2 (the previous build scored 4.7 mean on the same reference), zero
 invalid polygons. Colours are sampled from the photograph and their saturation is histogram-matched
 to the earlier build's palette, so the wall keeps the old shading without the vivid cast. Bolt

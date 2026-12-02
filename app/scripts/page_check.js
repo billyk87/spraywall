@@ -9,7 +9,8 @@ const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
 
-const BASE = '/data/home/Homelab/projects/spraywall-dev/';
+// the app folder; override with SPRAYWALL_DIR to check a deployed copy
+const BASE = process.env.SPRAYWALL_DIR || path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(BASE, p), 'utf8');
 
 let failures = 0;
@@ -129,9 +130,13 @@ async function main() {
         outlineSel.value === 'walls/wall_lasso.svg', outlineSel.value);
     check('the old build is still selectable in the outline picker',
         !!outlineSel.querySelector('option[value="wall.svg"]'));
-    check('the Lasso option is labelled as such',
-        /Lasso/i.test((outlineSel.selectedOptions[0] || {}).textContent || ''),
+    check('the default option is labelled as the SAM 2 build',
+        /SAM 2/i.test((outlineSel.selectedOptions[0] || {}).textContent || ''),
         (outlineSel.selectedOptions[0] || {}).textContent);
+    check('the previous Lasso build is still selectable',
+        !!outlineSel.querySelector('option[value="walls/wall_lasso_v4.svg"]'));
+    check('the muted-colour SAM 2 build is selectable',
+        !!outlineSel.querySelector('option[value="walls/wall_sam_muted.svg"]'));
 
     const groups = doc.querySelectorAll('#wall-svg [data-hold-id]');
     check('every hold is a group', groups.length, groups.length + ' holds');

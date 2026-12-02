@@ -9,7 +9,8 @@ const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
 
-const BASE = '/data/home/Homelab/projects/spraywall-dev/';
+// the app folder; override with SPRAYWALL_DIR to check a deployed copy
+const BASE = process.env.SPRAYWALL_DIR || path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(BASE, p), 'utf8');
 
 let failures = 0;
