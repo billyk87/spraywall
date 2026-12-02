@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Spray wall — dev</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Spray wall</h1>
+    <span class="sub" id="subtitle">vector hold map · dev build</span>
+    <div class="toolbar">
+        <label class="toggle outline-pick">outline
+            <select id="outline-src" aria-label="Which outlining method">
+                <option value="walls/wall_lasso.svg" selected>Lasso · ring-guided</option>
+                <option value="wall.svg">cartoon (old build)</option>
+                <option value="walls/wall_ensemble.svg">Ensemble · fused</option>
+                <option value="walls/wall_A.svg">A · prompt consensus</option>
+                <option value="walls/wall_B.svg">B · tensor + watershed</option>
+                <option value="walls/wall_C.svg">C · agreement</option>
+                <option value="walls/wall_D.svg">D · closed path</option>
+            </select>
+        </label>
+        <label class="toggle"><input type="checkbox" id="sync" checked> sync pan / zoom</label>
+        <label class="toggle"><input type="checkbox" id="labels"> numbers</label>
+        <button id="zoom-out" title="zoom out (-)">−</button>
+        <button id="zoom-in" title="zoom in (+)">+</button>
+        <button id="fit" title="fit (0)">Fit</button>
+        <button id="clear">Clear</button>
+        <button id="copy-ids" class="primary" disabled>Copy problem ids</button>
+        <span class="sep"></span>
+        <button id="fix-mode">Fix a hold</button>
+        <button id="rebuild" class="primary" disabled>Rebuild</button>
+        <button id="cancel-fix">Cancel</button>
+        <button id="restore">Restore wall</button>
+        <button id="ask-agent" disabled>Ask agent</button>
+        <button id="refine-selected" title="refine the selected hold with green/red strokes">Refine hold</button>
+        <button id="review-holds" class="primary">Review holds</button>
+    </div>
+</header>
+
+<main>
+    <section class="pane">
+        <div class="pane-head">
+            <span>Reference</span>
+            <select id="ref-source" aria-label="Reference photo">
+                <option value="rectified_clean.jpg" selected>rectified (clean original)</option>
+                <option value="rectified.jpg">rectified (flat colour pass)</option>
+                <option value="original.jpg">original photo</option>
+            </select>
+        </div>
+        <div class="viewport" id="photo-viewport">
+            <div class="content" id="photo-content">
+                <img id="ref-img" src="rectified_clean.jpg" alt="The spray wall, flattened" draggable="false">
+            </div>
+        </div>
+    </section>
+
+    <section class="pane">
+        <div class="pane-head"><span>Vector wall</span><span class="tag" id="hold-count">—</span></div>
+        <div class="viewport" id="svg-viewport">
+            <div class="content" id="svg-content"></div>
+        </div>
+    </section>
+</main>
+
+<aside id="agent-panel" hidden aria-label="Ask the agent about this hold">
+    <header>
+        <span>Ask about hold <b id="agent-hold">—</b></span>
+        <button id="agent-close" type="button" aria-label="Close">×</button>
+    </header>
+    <div id="agent-log"></div>
+    <form id="agent-form">
+        <input id="agent-input" autocomplete="off"
+               placeholder="bolt in the wrong place · colour too light · shape wrong">
+        <button type="submit" class="primary">Send</button>
+    </form>
+    <p class="agent-note">queues with this hold's outline — say “check the spray queue” in chat, then the wall updates here</p>
+</aside>
+
+<footer>
+    <span id="count">0 holds</span>
+    <span id="readout" class="hint">click a hold to refine it with strokes · shift-click to multi-select · esc to clear</span>
+</footer>
+
+<script src="viewmath.js"></script>
+<script src="review.js"></script>
+<script src="app.js"></script>
+<script>
+// the wall is fetched rather than inlined so the same code path serves every
+// outlining variant the user switches between
+var __wallSource = 'walls/wall_lasso.svg';
+
+function loadWall(src) {
+    __wallSource = src;
+    var holder = document.getElementById('svg-content');
+    var sub = document.getElementById('subtitle');
+    return fetch(src)
+        .then(function (r) { if (!r.ok) throw new Error(src + ' ' + r.status); return r.text(); })
+        .then(function (text) {
+            holder.innerHTML = text;
+            var svg = holder.querySelector('svg');
+            if (!svg) throw new Error('no svg in ' + src);
+            svg.id = 'wall-svg';
+            svg.setAttribute('preserveAspectRatio', 'none');
+            var n = svg.querySelectorAll('[data-hold-id]').length;
+            document.getElementById('hold-count').textContent = n + ' holds';
+            if (sub) sub.textContent = describeSource(src, n);
+            window.dispatchEvent(new Event('spray-ready'));
+        })
+        .catch(function (err) {
+            holder.innerHTML = '<p style="padding:20px;color:#cf6a4b;font-size:12px">' +
+                'nothing here yet — ' + err.message + '</p>';
+            document.getElementById('hold-count').textContent = '—';
+        });
+}
+
+function describeSource(src, n) {
+    var names = {
+        'walls/wall_lasso.svg': 'Lasso · ring-guided (staged build, clean colours)',
+        'wall.svg': 'cartoon (old build)',
+        'walls/wall_A.svg': 'A · prompt-perturbed consensus',
+        'walls/wall_B.svg': 'B · structure tensor + watershed',
+        'walls/wall_C.svg': 'C · agreement consensus',
+        'walls/wall_D.svg': 'D · minimal closed path'
+    };
+    return (names[src] || src) + ' · ' + n + ' holds';
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    var sel = document.getElementById('outline-src');
+    function selectedSrc() {
+        return sel && sel.value ? sel.value : 'wall.svg';
+    }
+    // the selected outline is the landing view; the fix/rebuild tools act on
+    // the old cartoon wall, so they are disabled while a variant is shown
+    function loadSelected() {
+        loadWall(selectedSrc());
+        var variant = selectedSrc() !== 'wall.svg';
+        ['fix-mode', 'rebuild', 'restore', 'refine-selected'].forEach(function (id) {
+            var b = document.getElementById(id);
+            if (b) b.disabled = variant;
+        });
+    }
+    loadSelected();
+    if (sel) sel.addEventListener('change', loadSelected);
+});
+</script>
+</body>
+</html>

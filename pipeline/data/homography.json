@@ -1,0 +1,47 @@
+{
+ "source_image": {
+  "width": 1773,
+  "height": 2364,
+  "path": "scratch/spraywall-research/img/wall.jpg"
+ },
+ "source_quad": [
+  [
+   4.69,
+   153.91
+  ],
+  [
+   1764.97,
+   203.06
+  ],
+  [
+   1564.72,
+   2150.02
+  ],
+  [
+   183.3,
+   2156.8
+  ]
+ ],
+ "rectified": {
+  "width": 1584,
+  "height": 2000
+ },
+ "matrix": [
+  [
+   0.86176015,
+   -0.07684626,
+   7.78505444
+  ],
+  [
+   -0.02150709,
+   0.77015352,
+   -118.43056232
+  ],
+  [
+   -1.316e-05,
+   -0.00010582,
+   1.0
+  ]
+ ],
+ "note": "M maps original photo pixels (1773x2364) to rectified pixels (W x H). Quad order: TL,TR,BR,BL."
+}

@@ -1,0 +1,260 @@
+{
+ "holds": [
+  5,
+  18,
+  19,
+  20,
+  52,
+  60,
+  75,
+  85,
+  96,
+  104,
+  111,
+  118,
+  123,
+  128,
+  140,
+  152,
+  180,
+  181,
+  187,
+  189,
+  193,
+  197,
+  200,
+  202,
+  204,
+  205,
+  215,
+  221,
+  225,
+  231,
+  234,
+  236,
+  253,
+  258,
+  269,
+  275,
+  278,
+  281,
+  293,
+  305,
+  310,
+  313,
+  315,
+  318,
+  323,
+  327,
+  330,
+  347,
+  352,
+  355,
+  359,
+  371,
+  376,
+  386,
+  390,
+  392,
+  393,
+  410,
+  421,
+  439
+ ],
+ "offset_recovery": [
+  {
+   "true_offset": -3.0,
+   "n": 60,
+   "median": -2.625,
+   "p10": -3.0,
+   "p90": -2.0793100092730095,
+   "support_median": 0.8000380517503805,
+   "peak_ratio_median": 0.6175031137141727,
+   "iqr_median": 1.078125
+  },
+  {
+   "true_offset": -2.0,
+   "n": 60,
+   "median": -1.875,
+   "p10": -2.2003884162763434,
+   "p90": -1.4963898687432344,
+   "support_median": 0.9282407407407407,
+   "peak_ratio_median": 0.8637512538142738,
+   "iqr_median": 1.2696928151727944
+  },
+  {
+   "true_offset": -1.0,
+   "n": 60,
+   "median": -1.0,
+   "p10": -1.25,
+   "p90": -0.6187499999999999,
+   "support_median": 0.9865765765765766,
+   "peak_ratio_median": 1.0,
+   "iqr_median": 1.25
+  },
+  {
+   "true_offset": -0.5,
+   "n": 60,
+   "median": -0.5,
+   "p10": -0.75,
+   "p90": -0.125,
+   "support_median": 1.0,
+   "peak_ratio_median": 1.0,
+   "iqr_median": 1.2851725240557188
+  },
+  {
+   "true_offset": 0.0,
+   "n": 60,
+   "median": 0.0,
+   "p10": -0.25,
+   "p90": 0.375,
+   "support_median": 1.0,
+   "peak_ratio_median": 1.0,
+   "iqr_median": 1.2641823439687117
+  },
+  {
+   "true_offset": 0.5,
+   "n": 60,
+   "median": 0.5,
+   "p10": 0.125,
+   "p90": 0.8121020379284167,
+   "support_median": 1.0,
+   "peak_ratio_median": 1.0,
+   "iqr_median": 1.251763611211846
+  },
+  {
+   "true_offset": 1.0,
+   "n": 60,
+   "median": 0.9585313462409084,
+   "p10": 0.625,
+   "p90": 1.25,
+   "support_median": 0.9854528142192129,
+   "peak_ratio_median": 1.0,
+   "iqr_median": 1.2555148642142493
+  },
+  {
+   "true_offset": 2.0,
+   "n": 60,
+   "median": 1.8856314231568203,
+   "p10": 1.6125,
+   "p90": 2.144740747386916,
+   "support_median": 0.9014369560817648,
+   "peak_ratio_median": 0.8615974217041956,
+   "iqr_median": 1.250057909357706
+  },
+  {
+   "true_offset": 3.0,
+   "n": 60,
+   "median": 2.7390432484185294,
+   "p10": 2.3415190391029808,
+   "p90": 3.0,
+   "support_median": 0.6899038461538461,
+   "peak_ratio_median": 0.5367449584584107,
+   "iqr_median": 0.875
+  }
+ ],
+ "support_decay": [
+  {
+   "scale": 1.0,
+   "n": 60,
+   "support_mean": 0.988307747431043,
+   "support_median": 1.0,
+   "offset_median": 0.0
+  },
+  {
+   "scale": 1.02,
+   "n": 60,
+   "support_mean": 0.9844892210954845,
+   "support_median": 1.0,
+   "offset_median": 0.39809950716495424
+  },
+  {
+   "scale": 1.05,
+   "n": 60,
+   "support_mean": 0.9707145747487478,
+   "support_median": 0.9794736842105263,
+   "offset_median": 1.0222429530209007
+  },
+  {
+   "scale": 1.08,
+   "n": 60,
+   "support_mean": 0.9112236510890468,
+   "support_median": 0.9295634920634921,
+   "offset_median": 1.523849877106979
+  },
+  {
+   "scale": 1.12,
+   "n": 60,
+   "support_mean": 0.7513837076993227,
+   "support_median": 0.7515986227250369,
+   "offset_median": 2.234627098548935
+  },
+  {
+   "scale": 0.98,
+   "n": 60,
+   "support_mean": 0.9847661845518012,
+   "support_median": 1.0,
+   "offset_median": -0.375
+  },
+  {
+   "scale": 0.95,
+   "n": 60,
+   "support_mean": 0.9743215486883581,
+   "support_median": 0.9862987987987988,
+   "offset_median": -0.8322059977682932
+  },
+  {
+   "scale": 0.92,
+   "n": 60,
+   "support_mean": 0.9304441836012406,
+   "support_median": 0.9476565172767704,
+   "offset_median": -1.3656200913661527
+  },
+  {
+   "scale": 0.88,
+   "n": 60,
+   "support_mean": 0.8242606979788357,
+   "support_median": 0.8615900383141762,
+   "offset_median": -1.8059018748664284
+  }
+ ],
+ "roughness": {
+  "win5": {
+   "inside_p50": 2.7774112224578857,
+   "outside_p50": 0.9534999132156372,
+   "ratio_out_over_in": 0.3433052599430084
+  },
+  "win9": {
+   "inside_p50": 4.331744194030762,
+   "outside_p50": 1.3848261833190918,
+   "ratio_out_over_in": 0.3196925222873688
+  },
+  "win17": {
+   "inside_p50": 6.399188995361328,
+   "outside_p50": 1.7732418775558472,
+   "ratio_out_over_in": 0.2771041691303253
+  }
+ },
+ "reference_stats": {
+  "n": 60,
+  "edge_support_p50": 1.0,
+  "offset_median_p50": 0.0,
+  "offset_iqr_p50": 1.289824797517984,
+  "offset_iqr_p90": 2.0001003468161214,
+  "abs_offset_median_p50": 0.13461467866227406,
+  "contrast_p50": 48.880830550261976
+ },
+ "noise_floor": {
+  "n_patches": 400,
+  "patch_px": 40,
+  "p95_median": 2.5301215648651123,
+  "p95_p90_across_patches": 10.916648864746094,
+  "size_canonical": 20
+ },
+ "photo": {
+  "path": "/data/home/Homelab/scratch/lasso-v4/out/clean/clean_hi.png",
+  "sha256": "73296d5601dfae1f67b4a2d80b97894ff9e650384773e2a32972e18dc7c22060"
+ },
+ "trusted": "/data/home/Homelab/scratch/outline-research/agentA/results_full.json",
+ "min_r": 8.0
+}
